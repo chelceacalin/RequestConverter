@@ -1,7 +1,7 @@
 package com.requestConverter.RequestConverter.filters;
 
 import com.requestConverter.RequestConverter.exception.InvalidUsernameException;
-import com.requestConverter.RequestConverter.util.AppContext;
+import com.requestConverter.RequestConverter.util.RequestContext;
 import jakarta.servlet.*;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
@@ -32,16 +32,16 @@ public class AuthFilter implements Filter {
             }
         }
 
-        AppContext context = AppContext.getAppContext();
+        RequestContext context = RequestContext.getRequestContext();
         context.setUsername(username);
         context.setLocalDateTime(LocalDateTime.now());
-        AppContext.setAppContext(context);
+        RequestContext.setRequestContext(context);
 
         filterChain.doFilter(request, response);
     }
 
     @Override
     public void destroy() {
-        AppContext.clear();
+        RequestContext.clear();
     }
 }

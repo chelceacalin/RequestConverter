@@ -13,18 +13,18 @@ public class CommonBody<T> {
     private String requester;
 
     public CommonBody(String message, T data) {
-        requester = AppContext.getAppContext().getUsername();
+        requester = RequestContext.getRequestContext().getUsername();
         this.message = message;
         this.data = data;
     }
 
     public CommonBody(String message) {
-        requester = AppContext.getAppContext().getUsername();
+        requester = RequestContext.getRequestContext().getUsername();
         this.message = message;
     }
 
     public CommonBody(Errors errors) {
-        requester = AppContext.getAppContext().getUsername();
+        requester = RequestContext.getRequestContext().getUsername();
         this.errors = errors;
     }
 

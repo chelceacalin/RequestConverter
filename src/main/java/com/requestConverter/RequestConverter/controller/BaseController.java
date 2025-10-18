@@ -7,11 +7,11 @@ public class BaseController {
 
     String SUCCESS = "SUCCESS";
 
-    protected ResponseEntity<Object> buildOkResponse() {
+    protected ResponseEntity<Object> success() {
         return ResponseEntity.ok(new CommonBody<>(SUCCESS));
     }
 
-    protected ResponseEntity<Object> buildOkResponse(Object data) {
+    protected ResponseEntity<Object> success(Object data) {
         CommonBody<Object> body = new CommonBody<>(SUCCESS, data);
         return ResponseEntity.ok(body);
     }

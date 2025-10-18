@@ -1,7 +1,7 @@
 package com.requestConverter.RequestConverter.filters;
 
 import com.requestConverter.RequestConverter.exception.InvalidUsernameException;
-import com.requestConverter.RequestConverter.util.AppContext;
+import com.requestConverter.RequestConverter.util.RequestContext;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -51,6 +51,6 @@ class AuthFilterTest {
         when(request.getHeader("host")).thenReturn("localhost:8080");
 
         authFilter.doFilter(request, response, filterChain);
-        Assertions.assertEquals(AppContext.getAppContext().getUsername(),"browser");
+        Assertions.assertEquals(RequestContext.getRequestContext().getUsername(),"browser");
     }
 }

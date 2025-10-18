@@ -1,4 +1,4 @@
-package com.requestConverter.RequestConverter.domain;
+package com.requestConverter.RequestConverter.model;
 
 import lombok.Data;
 
